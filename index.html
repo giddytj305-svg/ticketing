@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marine Mega Party | Ndagani, Chuka</title>
+    <meta name="description" content="The ultimate luxury event in Tharaka Nithi.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* ============================
+           CSS VARIABLES & RESET
+           ============================ */
+        :root {
+            --primary: #00f2ea; /* Neon Cyan */
+            --secondary: #7b2cbf; /* Deep Purple */
+            --dark-bg: #0a0f1c; /* Deep Ocean Dark */
+            --card-bg: #111a2e;
+            --text-light: #f0f0f0;
+            --text-gray: #a0a0a0;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* ============================
+           PRELOADER (FIXED)
+           ============================ */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--dark-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s;
+        }
+
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loader-text {
+            margin-top: 20px;
+            letter-spacing: 2px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ============================
+           NAVBAR
+           ============================ */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 15, 28, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 1001;
+        }
+
+        .logo span { color: var(--primary); }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+            color: white;
+        }
+
+        /* ============================
+           HERO SECTION
+           ============================ */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            /* If img1.jpg is missing, this gradient shows instead */
+            background: linear-gradient(rgba(10, 15, 28, 0.7), rgba(10, 15, 28, 0.9)), url('img1.jpg'), linear-gradient(45deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeUp 1s forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            margin-bottom: 40px;
+            max-width: 600px;
+            opacity: 0;
+            animation: fadeUp 1s forwards 0.8s;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: 0.3s;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 0 20px rgba(0, 242, 234, 0.4);
+            opacity: 0;
+            animation: fadeUp 1s forwards 1.1s;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(0, 242, 234, 0.6);
+        }
+
+        /* ============================
+           SECTIONS GENERAL
+           ============================ */
+        section { padding: 80px 5%; }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================
+           ABOUT SECTION
+           ============================ */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+            background: #111;
+            border-radius: 20px;
+            min-height: 300px;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 20px 20px 0 rgba(0, 242, 234, 0.1);
+        }
+
+        .about-text { flex: 1; min-width: 300px; }
+        .about-text h3 { font-size: 1.8rem; margin-bottom: 20px; color: var(--primary); }
+        .about-text p { line-height: 1.8; color: var(--text-gray); margin-bottom: 20px; }
+
+        .location-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.05);
+            padding: 10px 20px;
+            border-radius: 10px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* ============================
+           TICKETS SECTION
+           ============================ */
+        .tickets { background: #0d1221; }
+
+        .ticket-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .ticket-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 40px;
+            width: 320px;
+            text-align: center;
+            transition: 0.4s;
+        }
+
+        .ticket-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 40px rgba(0, 242, 234, 0.1);
+        }
+
+        .ticket-type { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; text-transform: uppercase; }
+        .price { font-size: 2.5rem; font-weight: 700; color: var(--primary); margin-bottom: 20px; display: block; }
+
+        .features { list-style: none; margin-bottom: 30px; text-align: left; padding-left: 10px; }
+        .features li { margin-bottom: 10px; color: var(--text-gray); display: flex; align-items: center; gap: 10px; }
+        .features li i { color: var(--primary); }
+
+        .btn-ticket {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-ticket:hover { background: var(--primary); color: var(--dark-bg); }
+
+        .vip-card { border: 1px solid var(--secondary); }
+        .vip-card .price, .vip-card .ticket-type, .vip-card .features li i { color: var(--secondary); }
+        .vip-card .btn-ticket { border-color: var(--secondary); }
+        .vip-card .btn-ticket:hover { background: var(--secondary); }
+
+        /* ============================
+           GALLERY SECTION
+           ============================ */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #222;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+            opacity: 0.8;
+        }
+        .gallery-item:hover img { transform: scale(1.1); opacity: 1; }
+
+        /* ============================
+           MAP SECTION (NEW)
+           ============================ */
+        .map-section {
+            padding-top: 0;
+            padding-bottom: 60px;
+        }
+        
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: invert(90%) hue-rotate(180deg); /* Dark mode map effect */
+        }
+
+        /* ============================
+           FOOTER / CONTACT
+           ============================ */
+        footer {
+            background: #05080f;
+            padding: 60px 20px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .btn-whatsapp-large {
+            background: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        .btn-whatsapp-large:hover { background: #1ebc57; transform: scale(1.05); }
+
+        /* ============================
+           MODAL
+           ============================ */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+        }
+
+        .modal-overlay.open { opacity: 1; visibility: visible; }
+
+        .modal-content {
+            background: #151f32;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            transform: scale(0.8);
+            transition: 0.3s;
+        }
+
+        .modal-overlay.open .modal-content { transform: scale(1); }
+
+        .btn-close {
+            background: transparent;
+            color: var(--text-gray);
+            border: none;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-top: 15px;
+        }
+
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links {
+                position: fixed;
+                right: 0;
+                top: 0;
+                height: 100vh;
+                background: #0a0f1c;
+                flex-direction: column;
+                width: 60%;
+                padding-top: 80px;
+                transform: translateX(100%);
+                transition: 0.3s;
+            }
+            .nav-links.active { transform: translateX(0); box-shadow: -10px 0 30px rgba(0,0,0,0.5); }
+            .menu-toggle { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">MARINE MEGA</div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="logo">Marine <span>Mega</span></div>
+        <div class="nav-links" id="navLinks">
+            <a href="#hero" onclick="toggleMenu()">Home</a>
+            <a href="#about" onclick="toggleMenu()">About</a>
+            <a href="#tickets" onclick="toggleMenu()">Tickets</a>
+            <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+            <a href="#contact" onclick="toggleMenu()">Contact</a>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+        <h1>MARINE MEGA PARTY</h1>
+        <p>The electric luxury event in Chuka. Music, vibes, and ocean-themed elegance.</p>
+        <a href="#tickets" class="btn btn-primary">Get Tickets</a>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="about-container reveal">
+            <div class="about-img">
+                <!-- Using a fallback placeholder if image fails -->
+                <img src="img2.jpg" onerror="this.src='https://via.placeholder.com/600x400/0a0f1c/00f2ea?text=Marine+Party+Vibe'" alt="Party Crowd">
+            </div>
+            <div class="about-text">
+                <h3>The Ultimate Experience</h3>
+                <p>Welcome to the Marine Mega Party, where luxury meets the nightlife. We are bringing the ocean vibe to the heart of Chuka.</p>
+                <div class="location-tag">
+                    <i class="fas fa-map-marker-alt"></i> Ndagani, Chuka, Tharaka Nithi
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TICKETS SECTION -->
+    <section id="tickets" class="tickets">
+        <div class="section-title reveal">Select Your Pass</div>
+        <div class="ticket-grid reveal">
+            <!-- Regular Ticket -->
+            <div class="ticket-card">
+                <div class="ticket-type">Regular</div>
+                <span class="price">KSh 500</span>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> General Entry</li>
+                    <li><i class="fas fa-check"></i> Standard Access</li>
+                    <li><i class="fas fa-check"></i> Photography</li>
+                </ul>
+                <button class="btn-ticket" onclick="openPaymentModal('Regular')">Buy Now</button>
+            </div>
+            <!-- VIP Ticket -->
+            <div class="ticket-card vip-card">
+                <div class="ticket-type">VIP</div>
+                <span class="price">KSh 1000</span>
+                <ul class="features">
+                    <li><i class="fas fa-crown"></i> Fast Track Entry</li>
+                    <li><i class="fas fa-couch"></i> VIP Lounge</li>
+                    <li><i class="fas fa-star"></i> Meet Artists</li>
+                </ul>
+                <button class="btn-ticket" onclick="openPaymentModal('VIP')">Buy Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery">
+        <div class="section-title reveal">Event Gallery</div>
+        <div class="gallery-grid reveal">
+            <div class="gallery-item"><img src="img1.jpg" onerror="this.src='https://via.placeholder.com/400/111/00f2ea?text=Marine+1'" alt="Img 1"></div>
+            <div class="gallery-item"><img src="img2.jpg" onerror="this.src='https://via.placeholder.com/400/111/7b2cbf?text=Marine+2'" alt="Img 2"></div>
+            <div class="gallery-item"><img src="img3.jpg" onerror="this.src='https://via.placeholder.com/400/111/00f2ea?text=Marine+3'" alt="Img 3"></div>
+            <div class="gallery-item"><img src="img4.jpg" onerror="this.src='https://via.placeholder.com/400/111/7b2cbf?text=Marine+4'" alt="Img 4"></div>
+        </div>
+    </section>
+
+    <!-- LOCATION MAP SECTION -->
+    <section id="location" class="map-section reveal">
+        <div class="section-title">Location</div>
+        <div class="map-container">
+            <!-- GPS Coordinates for Ndagani, Chuka: -0.319178, 37.659038 -->
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15957.562726588725!2d37.6487!3d-0.3192!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1827b7d0c0c0c0c1%3A0x0!2sNdagani!5e0!3m2!1sen!2ske!4v1645000000000!5m2!1sen!2ske" 
+                allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-content reveal">
+            <h2>Ready to Party?</h2>
+            <p>Secure your spot via WhatsApp.</p>
+            <a href="https://wa.me/254738734134" target="_blank" class="btn-whatsapp-large">
+                <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+            <div class="copyright" style="margin-top:40px; color:#555; font-size:0.8rem;">
+                &copy; 2026 Marine Mega Party. Ndagani, Chuka.
+            </div>
+        </div>
+    </footer>
+
+    <!-- PAYMENT MODAL -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-content">
+            <h2 style="color: #4CAF50; margin-bottom: 10px;">M-PESA</h2>
+            <p>To buy a <strong id="ticket-type-display" style="color: var(--primary)"></strong> ticket, please pay to our Till Number via WhatsApp.</p>
+            <a href="https://wa.me/254738734134?text=Hello,%20I%20want%20to%20buy%20a%20ticket" class="btn-whatsapp-large" style="width:100%; justify-content:center;">
+                Proceed to WhatsApp
+            </a>
+            <button class="btn-close" onclick="closePaymentModal()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. PRELOADER FIX - Force remove after 1.5 seconds max
+        window.addEventListener('load', removePreloader);
+        
+        // Backup safety timer in case 'load' hangs due to missing images
+        setTimeout(removePreloader, 1500);
+
+        function removePreloader() {
+            const preloader = document.getElementById('preloader');
+            if(preloader) {
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+            }
+        }
+
+        // 2. MOBILE MENU TOGGLE
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // 3. SCROLL REVEAL ANIMATION
+        window.addEventListener('scroll', reveal);
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        reveal(); // Trigger once
+
+        // 4. MODAL LOGIC
+        const modal = document.getElementById('paymentModal');
+        const ticketDisplay = document.getElementById('ticket-type-display');
+
+        function openPaymentModal(type) {
+            ticketDisplay.textContent = type;
+            modal.classList.add('open');
+        }
+
+        function closePaymentModal() {
+            modal.classList.remove('open');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closePaymentModal();
+        });
+    </script>
+</body>
+</html>
